@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIKEN | Ropa Técnica para el Clima Extremo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables y estilos base */
+        :root {
+            --primary: #1a3c5a;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gold: #f1c40f;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            font-family: 'Raleway', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            display: flex;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px rgba(231, 76, 60, 0.5);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(231, 76, 60, 0.8), 0 0 20px rgba(231, 76, 60, 0.6);
+            }
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 60, 90, 0.85), rgba(44, 62, 80, 0.9)), url('') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="0,0 1000,50 1000,100 0,100"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+            line-height: 1.1;
+            /* FIXED: Background clip text con todos los prefijos necesarios */
+            background: linear-gradient(to right, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent; /* Fallback para navegadores que no soportan background-clip:text */
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary) 0%, #c0392b 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        /* Sección de Ventajas */
+        .features {
+            padding: 6rem 0;
+            background-color: white;
+            position: relative;
+        }
+        
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--gold));
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        
+        .section-title p {
+            color: var(--accent);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            /* FIXED: Background clip para íconos */
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--primary); /* Fallback */
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.2));
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        /* Sección de Productos */
+        .products {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+        }
+        
+        .products::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--gold), var(--secondary), var(--accent), var(--primary));
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        /* Sección de Comparativas */
+        .comparison {
+            padding: 6rem 0;
+            background-color: white;
+            position: relative;
+        }
+        
+        .comparison::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--secondary), var(--primary));
+        }
+        
+        .comparison-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .competitor-column, .our-column {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 2px solid #f0f0f0;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .competitor-column:hover, .our-column:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .competitor-column h3, .our-column h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .competitor-column h3::after, .our-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .our-column h3::after {
+            background: var(--primary);
+        }
+        
+        .comparison-image {
+            height: 320px;
+            background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #666;
+            border: 2px dashed #ddd;
+        }
+        
+        .problems-list, .solutions-list {
+            list-style: none;
+        }
+        
+        .problem-item, .solution-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .problem-item:last-child, .solution-item:last-child {
+            border-bottom: none;
+        }
+        
+        .problem-item::before {
+            content: '❌';
+            margin-right: 1rem;
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+        
+        .solution-item::before {
+            content: '✅';
+            margin-right: 1rem;
+            color: #2ecc71;
+            font-size: 1.2rem;
+        }
+        
+        /* Sección de Testimonios */
+        .testimonials {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            position: relative;
+        }
+        
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--gold), var(--secondary), var(--accent));
+        }
+        
+        .testimonials .section-title h2 {
+            color: white;
+            /* FIXED: Background clip para título de testimonios */
+            background: linear-gradient(to right, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        
+        .testimonials .section-title p {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .rating {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .testimonial-card span {
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a2530 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--gold));
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">KAI<span>KEN</span></div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#comparativas">Comparativas</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h1>TECNOLOGÍA EXTREMA PARA CLIMAS EXTREMOS</h1>
+            <p>Ropa técnica de alto rendimiento diseñada específicamente para el clima más desafiante de Chile. Protección garantizada, innovación superior.</p>
+            <a href="#productos" class="btn">EXPLORAR COLECCIÓN</a>
+        </div>
+    </section>
+
+    <!-- Sección de Ventajas -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>VENTAJAS KAIKEN</h2>
+                <p>Tecnología de vanguardia que redefine la protección en climas extremos</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <h3>IMPERMEABILIDAD TOTAL</h3>
+                    <p>Tecnología de sellado por ultrasonido que garantiza protección 100% contra agua y humedad.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>TERMORREGULACIÓN</h3>
+                    <p>Materiales inteligentes que mantienen la temperatura ideal en cualquier condición.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💨</div>
+                    <h3>ALTA RESPIRABILIDAD</h3>
+                    <p>Tejidos técnicos que permiten la transpiración sin comprometer la protección.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>DURABILIDAD EXTREMA</h3>
+                    <p>Construcción reforzada y materiales de primera calidad para larga vida útil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section class="products" id="productos">
+        <div class="container">
+            <div class="section-title">
+                <h2>COLECCIÓN KAIKEN</h2>
+                <p>Diseñados y probados en las condiciones más extremas de la Patagonia</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="kaiken.fotos\kaikenparka.png" alt="KAIKEN STORM PARKA" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>KAIKEN STORM PARKA</h3>
+                        <p>Abrigo técnico de máxima protección con tecnología StormShield®.</p>
+                        <div class="price">$69.900 CLP</div>
+                        <a href="#" class="btn">VER DETALLES</a>
+                        
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                   <img src="kaiken.fotos/kaikenpantalones.png" alt="KAIKEN ALPINE PANTS" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>KAIKEN ALPINE PANTS</h3>
+                        <p>Pantalón técnico con flexibilidad 4D y protección total contra elementos.</p>
+                        <div class="price">$49.900 CLP</div>
+                        <a href="#" class="btn">VER DETALLES</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="kaiken.fotos/kaikenbotas.png" alt="KAIKEN PEAK BOOTS" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="product-info">
+                        <h3>KAIKEN PEAK BOOTS</h3>
+                        <p>Calzado de expedición con suela GlacierGrip® y tecnología DryCore®.</p>
+                        <div class="price">$59.900 CLP</div>
+                        <a href="#" class="btn">VER DETALLES</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Comparativas -->
+    <section class="comparison" id="comparativas">
+        <div class="container">
+            <div class="section-title">
+                <h2>KAIKEN VS COMPETENCIA</h2>
+                <p>Descubre por qué nuestra tecnología supera a todas las alternativas del mercado</p>
+            </div>
+            
+            <div class="comparison-tabs">
+                <button class="tab-btn active" data-tab="parka">ABRIGOS</button>
+                <button class="tab-btn" data-tab="pantalon">PANTALONES</button>
+                <button class="tab-btn" data-tab="botas">CALZADO</button>
+            </div>
+            
+            <div class="tab-content active" id="parka">
+                <div class="comparison-grid">
+                    <div class="competitor-column">
+                        <h3>COLUMBIA WINTER PARKA</h3>
+                        <div class="comparison-image">
+                         <img src="kaiken.fotos/parkacolumbia.png" alt="Columbia Winter Parka" style="width:100%; height:100%; object-fit:cover;">
+
+                        </div>
+                        <ul class="problems-list">
+                            <li class="problem-item">Impermeabilidad: 5.000mm</li>
+                            <li class="problem-item">Costuras no selladas</li>
+                            <li class="problem-item">Relleno se compacta con el tiempo</li>
+                            <li class="problem-item">Precio: $110.000</li>
+                            <li class="problem-item">Peso: 1.8kg</li>
+                        </ul>
+                    </div>
+                    <div class="our-column">
+                        <h3>KAIKEN STORM PARKA</h3>
+                        <div class="comparison-image">
+                            <img src="kaiken.fotos/kaikenparka.png" alt="KAIKEN STORM PARKA" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <ul class="solutions-list">
+                            <li class="solution-item">Impermeabilidad: 20.000mm</li>
+                            <li class="solution-item">Costuras selladas por ultrasonido</li>
+                            <li class="solution-item">Relleno ThermoGrid de volumen permanente</li>
+                            <li class="solution-item">Precio: $69.900</li>
+                            <li class="solution-item">Peso: 1.1kg</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="pantalon">
+                <div class="comparison-grid">
+                    <div class="competitor-column">
+                        <h3>NORTH FACE FREEDOM PANTS</h3>
+                        <div class="comparison-image">
+                           <img src="kaiken.fotos/pantalonthenortface.png" alt="North Face Freedom Pants" style="width:100%; height:100%; object-fit:cover;">
+
+                        </div>
+                        <ul class="problems-list">
+                            <li class="problem-item">Tejido que se enfría cuando se moja</li>
+                            <li class="problem-item">Costuras que rozan en muslos</li>
+                            <li class="problem-item">Poca flexibilidad para movimiento</li>
+                            <li class="problem-item">Secado lento</li>
+                            <li class="problem-item">Precio: $65.000</li>
+                        </ul>
+                    </div>
+                    <div class="our-column">
+                        <h3>KAIKEN ALPINE PANTS</h3>
+                        <div class="comparison-image">
+                           <img src="kaiken.fotos/kaikenpantalones.png" alt="KAIKEN ALPINE PANTS" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <ul class="solutions-list">
+                            <li class="solution-item">Tejido 4-direccional StormFlex</li>
+                            <li class="solution-item">Costuras planas FusionSeam</li>
+                            <li class="solution-item">Máxima flexibilidad y movilidad</li>
+                            <li class="solution-item">Tecnología QuickDry</li>
+                            <li class="solution-item">Precio: $49.900</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="botas">
+                <div class="comparison-grid">
+                    <div class="competitor-column">
+                        <h3>TIMBERLAND PREMIUM BOOTS</h3>
+                        <div class="comparison-image">
+                           <img src="kaiken.fotos/botastimberland.png" alt="Timberland Premium Boots" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <ul class="problems-list">
+                            <li class="problem-item">Peso excesivo para uso diario</li>
+                            <li class="problem-item">Suela que resbala en mojado</li>
+                            <li class="problem-item">Cuero que se agrieta con humedad</li>
+                            <li class="problem-item">Precio desproporcionado</li>
+                            <li class="problem-item">Precio: $120.000</li>
+                        </ul>
+                    </div>
+                    <div class="our-column">
+                        <h3>KAIKEN PEAK BOOTS</h3>
+                        <div class="comparison-image">
+                            <img src="kaiken.fotos/botastimberland.png" alt="KAIKEN PEAK BOOTS" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <ul class="solutions-list">
+                            <li class="solution-item">Peso reducido 40% vs Timberland</li>
+                            <li class="solution-item">Suela GlacierGrip antideslizante</li>
+                            <li class="solution-item">Material Composite impermeable</li>
+                            <li class="solution-item">Tecnología DryCore interior</li>
+                            <li class="solution-item">Precio: $59.900</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Testimonios -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <div class="section-title">
+                <h2>PROBADO EN CONDICIONES EXTREMAS</h2>
+                <p>Experiencias reales de aventureros y profesionales en los entornos más desafiantes</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <p>"Probé la Storm Parka en el trekking más desafiante de Torres del Paine con vientos de 80km/h y lluvia horizontal. Permanecí completamente seco y con temperatura ideal. Tecnología increíble."</p>
+                    <span>- Alejandro M., Guía de Montaña</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <p>"Los Alpine Pants son los únicos que han resistido 4 temporadas completas en la Antártica sin perder propiedades. La durabilidad es excepcional y el comfort incomparable."</p>
+                    <span>- Carla V., Investigadora Polar</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <p>"Las Peak Boots tienen el mejor agarre que he experimentado en hielo y roca mojada. Después de 2 años de uso intensivo, siguen como nuevas. Inversión 100% recomendada."</p>
+                    <span>- Diego R., Escalador Profesional</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>KAIKEN</h3>
+                    <p>Tecnología extrema para los climas más desafiantes. Diseñado y probado en la Patagonia chilena.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>PRODUCTOS</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Abrigos Técnicos</a></li>
+                        <li><a href="#">Pantalones de Expedición</a></li>
+                        <li><a href="#">Calzado de Montaña</a></li>
+                        <li><a href="#">Accesorios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>INFORMACIÓN</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Tecnología KAIKEN</a></li>
+                        <li><a href="#">Guía de Talles</a></li>
+                        <li><a href="#">Garantías</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTACTO</h3>
+                    <ul class="footer-links">
+                        <li>Valdivia, Chile</li>
+                        <li>info@kaiken.tech.com</li>
+                        <li>+56 9 7654 3210</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 KAIKEN TECHNICAL WEAR. Todos los derechos reservados. Tecnología probada en condiciones extremas.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidad para las pestañas de comparación
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remover clase active de todos los botones y contenidos
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Agregar clase active al botón clickeado
+                    btn.classList.add('active');
+                    
+                    // Mostrar el contenido correspondiente
+                    const tabId = btn.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Smooth scrolling para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
